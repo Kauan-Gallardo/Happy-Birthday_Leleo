@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Leonarda 💜 Nosso Universo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --roxo:#6c4ab6;
+  --dourado:#f5c542;
+  --bg:#0f0f1a;
+  --card:#1c1c2e;
+  --texto:#f5f5f5;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:radial-gradient(circle at top,var(--roxo),var(--bg));
+  color:var(--texto);
+  overflow-x:hidden;
+}
+
+/* FUNDO CÓSMICO */
+.cosmic-bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 30% 80%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 40%, #fff, transparent),
+    radial-gradient(3px 3px at 50% 50%, var(--dourado), transparent),
+    radial-gradient(4px 4px at 90% 10%, var(--dourado), transparent),
+    radial-gradient(1px 1px at 15% 50%, #9b59b6, transparent),
+    radial-gradient(1px 1px at 80% 30%, #00ff90, transparent),
+    radial-gradient(circle at center, rgba(108,74,182,.35), transparent 65%);
+  animation:stars 40s linear infinite, twinkle 3s ease-in-out infinite;
+  opacity:.85;
+  overflow:hidden;
+}
+
+/* Movimento das estrelas principais */
+@keyframes stars{
+  from{transform:translateY(0) translateX(0)}
+  to{transform:translateY(-1500px) translateX(200px)}
+}
+
+/* Brilho piscando das pequenas estrelas */
+@keyframes twinkle{
+  0%,100%{opacity:0.8}
+  50%{opacity:1}
+}
+
+/* Adicionando partículas do Loki (verde e lilás) com pseudo-elementos */
+.cosmic-bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 30% 80%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 40%, #fff, transparent),
+    radial-gradient(3px 3px at 50% 50%, var(--dourado), transparent),
+    radial-gradient(4px 4px at 90% 10%, var(--dourado), transparent),
+    radial-gradient(1px 1px at 15% 50%, #9b59b6, transparent),
+    radial-gradient(1px 1px at 80% 30%, #00ff90, transparent),
+    radial-gradient(circle at center, rgba(108,74,182,.5), transparent 60%);
+  animation:stars 30s linear infinite, twinkle 1.5s ease-in-out infinite;
+  opacity:0.95;
+  overflow:hidden;
+}
+
+/* Movimento das estrelas principais – agora mais rápido */
+@keyframes stars{
+  from{transform:translateY(0) translateX(0)}
+  to{transform:translateY(-1500px) translateX(400px)}
+}
+
+/* Brilho piscando das pequenas estrelas – mais frequente e visível */
+@keyframes twinkle{
+  0%,100%{opacity:0.6}
+  50%{opacity:1}
+}
+
+/* Partículas do Loki mais visíveis */
+.cosmic-bg::before, .cosmic-bg::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:0; left:0;
+  background:
+    radial-gradient(circle, #00ff90 1.5px, transparent 2px),
+    radial-gradient(circle, #9b59b6 1.5px, transparent 2px);
+  background-size:40px 40px; /* mais partículas */
+  opacity:0.25; /* mais nítido */
+  animation:moveLoki 50s linear infinite;
+  pointer-events:none;
+}
+
+.cosmic-bg::after{
+  animation-direction:reverse;
+}
+
+/* Movimento lento das partículas do Loki */
+@keyframes moveLoki{
+  from{background-position:0 0, 100px 200px}
+  to{background-position:250px -150px, 0 350px}
+}
+
+/* INTRO */
+#intro{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg,#000,#1a1133);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:999;
+}
+#intro h1{
+  font-size:2.4rem;
+  color:var(--dourado);
+  animation:brilho 4s ease-in-out infinite;
+}
+#intro p{opacity:.85;margin-top:10px}
+#intro button{
+  margin-top:25px;
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  background:var(--dourado);
+  cursor:pointer;
+  font-size:1rem;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:40px 20px;
+}
+header h1{
+  font-size:2.6rem;
+  background:linear-gradient(90deg,var(--dourado),#fff,var(--dourado));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:flutuar 6s ease-in-out infinite;
+}
+header p{opacity:.85;margin-top:8px}
+
+/* ANIMAÇÕES */
+@keyframes flutuar{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@keyframes brilho{
+  0%,100%{text-shadow:0 0 10px rgba(245,197,66,.4)}
+  50%{text-shadow:0 0 20px rgba(245,197,66,.8)}
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+nav button{
+  border:1px solid var(--dourado);
+  background:none;
+  color:var(--dourado);
+  padding:10px 18px;
+  border-radius:25px;
+  cursor:pointer;
+}
+nav button.active{
+  background:var(--dourado);
+  color:#000;
+  box-shadow:0 0 15px var(--dourado);
+}
+
+/* SEÇÕES */
+section{
+  display:none;
+  padding:20px;
+  max-width:1100px;
+  margin:auto;
+}
+section.active{display:block}
+
+/* CARD */
+.card{
+  background:var(--card);
+  padding:32px;
+  border-radius:22px;
+  box-shadow:0 0 30px rgba(0,0,0,.5);
+}
+
+/* GALERIA */
+.galeria{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.galeria img{
+  width:100%;
+  border-radius:15px;
+}
+
+/* SEGREDO */
+.segredo{
+  margin-top:40px;
+  padding:35px;
+  border-radius:22px;
+  background:linear-gradient(145deg,#1c1c2e,#26264a);
+  box-shadow:0 0 30px rgba(245,197,66,.15);
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+}
+.segredo::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(245,197,66,.2),transparent);
+  animation:scan 6s linear infinite;
+}
+@keyframes scan{
+  from{transform:translateX(-100%)}
+  to{transform:translateX(100%)}
+}
+.segredo p{
+  font-size:1.1rem;
+  color:var(--dourado);
+}
+.segredo input{
+  padding:12px;
+  width:90%;
+  border-radius:12px;
+  border:1px solid var(--dourado);
+  background:#0f0f1a;
+  color:#fff;
+  margin-top:15px;
+  font-size:1rem;
+}
+.segredo input:focus{
+  outline:none;
+  box-shadow:0 0 25px rgba(245,197,66,.7);
+}
+#resultado{
+  margin-top:25px;
+  display:none;
+  animation:revelar .6s ease;
+}
+#resultado img{
+  width:200px;
+  display:block;
+  margin:15px auto;
+  border-radius:15px;
+}
+#textoSegredo{
+  white-space:pre-line;
+  line-height:1.7;
+}
+@keyframes revelar{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* TIMELINE */
+.timeline{display:grid;gap:30px}
+.momento{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  background:#26264a;
+  padding:20px;
+  border-radius:18px;
+  opacity:0;
+  transform:translateY(30px);
+  transition:.6s;
+}
+.momento.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.momento img{width:140px;border-radius:15px}
+
+/* DESTAQUE */
+.destaque{
+  display:flex;
+  gap:30px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.destaque img{width:280px;border-radius:20px}
+
+/* FINAL */
+#surpresa{
+  opacity:0;
+  text-align:center;
+  margin:80px 0 40px;
+  transition:.6s;
+}
+#surpresa.visible{opacity:1}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px 15px;
+  font-size:.9rem;
+  opacity:.6;
+}
+
+@media(max-width:600px){
+  header h1{font-size:2.1rem}
+  .momento,.destaque{flex-direction:column;text-align:center}
+}
+
+.timeline strong{
+  color:var(--dourado);
+  font-size:1.15rem;
+}
+
+.momento{
+  backdrop-filter: blur(4px);
+}
+
+.momento:hover{
+  transform:translateY(-4px) scale(1.01);
+  box-shadow:0 0 25px rgba(245,197,66,.25);
+}
+.momento img{
+  box-shadow:0 0 25px rgba(245,197,66,.35);
+}
+/* TRANSIÇÃO DE INTRO */
+#intro{
+  opacity:1;
+  transition:opacity 1.2s ease;
+}
+
+/* SEÇÕES COM ANIMAÇÃO DE TROCA */
+section{
+  opacity:0;
+  transform:translateY(15px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+section.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* CARDS E IMAGENS COM HOVER SUAVE */
+.card{
+  transition:transform .5s, box-shadow .5s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 35px rgba(245,197,66,.3);
+}
+.galeria img, .momento img, .destaque img{
+  transition:transform .5s;
+}
+.galeria img:hover, .momento img:hover, .destaque img:hover{
+  transform:scale(1.05);
+}
+/* REINICIAR CICLO */
+#overlayCiclo{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:9999;
+}
+
+#overlayTexto{
+  color:#fff;
+  font-size:2rem;
+  text-align:center;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+
+.flash{
+  position:absolute;
+  max-width:60%;
+  opacity:0;
+  transition:opacity .3s;
+}
+
+/* OVERLAY FINAL */
+#overlayCiclo{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at center, #000 40%, #02010a 100%);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.fade-final{
+  text-align:center;
+  animation:entradaFinal 2.5s ease forwards;
+}
+
+.frase-final{
+  color:#f5f5f5;
+  font-size:1.4rem;
+  line-height:1.9;
+  opacity:0;
+  animation:fraseSurge 3s ease forwards;
+  animation-delay:8.5s; /* ← ESSENCIAL */
+  position:relative;
+  z-index:5;
+}
+
+.fade-final button{
+  margin-top:40px;
+  padding:14px 36px;
+  border:none;
+  border-radius:30px;
+  font-size:1rem;
+  background:var(--dourado);
+  cursor:pointer;
+
+  opacity:0;
+  animation:botaoSurge 1.5s ease forwards;
+  animation-delay:11s; /* aparece depois de TUDO */
+  position:relative;
+  z-index:10;
+}
+
+@keyframes entradaFinal{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+@keyframes fraseSurge{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+@keyframes botaoSurge{
+  from{opacity:0}
+  to{opacity:1}
+}
+/* FLASHBACKS */
+.flashbacks{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.flashbacks img{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:280px;
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.9);
+  animation:flash 1.2s ease forwards;
+}
+
+.flashbacks img:nth-child(1){animation-delay:.5s}
+.flashbacks img:nth-child(2){animation-delay:1.2s}
+.flashbacks img:nth-child(3){animation-delay:1.9s}
+.flashbacks img:nth-child(4){animation-delay:2.6s}
+.flashbacks img:nth-child(5){animation-delay:3.3s}
+.flashbacks img:nth-child(6){animation-delay:4s}
+.flashbacks img:nth-child(7){animation-delay:4.7s}
+.flashbacks img:nth-child(8){animation-delay:5.4s}
+.flashbacks img:nth-child(9){animation-delay:6.1s}
+.flashbacks img:nth-child(10){animation-delay:6.8s}
+
+@keyframes flash{
+  0%{opacity:0; transform:translate(-50%,-50%) scale(.9)}
+  20%{opacity:1}
+  60%{opacity:1}
+  100%{opacity:0; transform:translate(-50%,-50%) scale(1.05)}
+}
+.flashbacks img{
+  z-index:1;
+}
+@keyframes sugarTudo{
+  to{
+    transform:scale(0);
+    opacity:0;
+    filter:blur(10px);
+  }
+}
+
+.sugando{
+  animation:sugarTudo 1.8s ease forwards;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cosmic-bg"></div>
+
+<div id="intro">
+  <h1>Leonarda Marteleto de Barros 💜</h1>
+  <p>Um presente feito especialmente para você…</p>
+  <button onclick="iniciar()">▶ Ativar música</button>
+</div>
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="audioCiclo">
+  <source src="tempo.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+  <h1>Leonarda Marteleto de Barros 💜</h1>
+  <p>28 de Janeiro • Nosso Universo</p>
+</header>
+
+<nav>
+  <button class="active" onclick="abrir('inicio',this)">💖 Início</button>
+  <button onclick="abrir('nos',this)">📸 Nós Dois</button>
+  <button onclick="abrir('timeline',this)">🕰️ Linha do Tempo</button>
+  <button onclick="abrir('loki',this)">🌀 Loki</button>
+  <button onclick="abrir('hp',this)">⚡ Harry Potter</button>
+  <button onclick="abrir('carta',this)">💌 Carta</button>
+<button onclick="reiniciarCiclo()">🔁 Reiniciar Ciclo</button>
+</nav>
+
+<section id="inicio" class="active">
+  <div class="card">
+   <p>
+  Este não é apenas um site.<br><br>
+
+  É um espaço criado com carinho, pensado para guardar sentimentos, memórias e tudo aquilo que palavras comuns não conseguem explicar.<br><br>
+
+  Aqui, cada detalhe foi feito para ser vivido com calma.<br>
+  Cada aba conta uma parte da nossa história, revela um pedacinho do que sinto e transforma referências que amamos em declarações sinceras.<br>
+  Nada aqui é por acaso, tudo tem significado.<br><br>
+
+  Este lugar foi criado para você explorar, sentir e sorrir.<br>
+  Para lembrar do quanto é amada, do quanto é importante e do quanto transformou minha vida desde que chegou.<br>
+  É um presente que não passa, não acaba e não se perde com o tempo.<br><br>
+
+  Ao navegar por aqui, você vai encontrar amor, cuidado, leveza e lembranças que aquecem o coração.<br>
+  Vai perceber que esse espaço é feito de detalhes simples, mas carregados de intenção, exatamente como o amor que sinto por você.<br><br>
+
+  Este é um convite.<br>
+  Um convite para entrar, ficar, reler sempre que quiser e lembrar que, em meio a tantos caminhos possíveis, eu escolhi você.<br><br>
+
+  Sinta-se em casa.<br>
+  Este lugar foi feito para você. 💜
+</p>
+
+  </div>
+</section>
+
+<section id="nos">
+  <div class="card">
+    <div class="galeria">
+      <img src="foto1.jpg">
+      <img src="foto2.jpg">
+      <img src="foto3.jpg">
+    </div>
+
+    <div class="segredo">
+      <p>🔐 Mensagem Secreta</p>
+      <input type="password" placeholder="Senha" oninput="verificarSenha(this)">
+      <div id="resultado">
+        <img id="imgSegredo">
+        <div id="textoSegredo"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="card timeline">
+
+    <div class="momento">
+      <img src="timeline1.jpg">
+      <p>
+        <strong>🌱 O início</strong><br><br>
+        Nem sempre a gente percebe quando algo importante começa.<br>
+        Às vezes é só uma conversa despretensiosa,
+        um riso leve,
+        um interesse que cresce sem avisar.<br><br>
+
+        Foi assim com a gente.<br>
+        Sem pressa, sem roteiro,
+        mas com uma sensação estranha de que aquilo não era comum.
+      </p>
+    </div>
+
+    <div class="momento">
+      <img src="timeline2.jpg">
+      <p>
+        <strong>✨ A descoberta</strong><br><br>
+        Com o tempo, os dias foram ganhando mais significado.<br>
+        As mensagens ficaram mais esperadas,
+        a presença mais necessária,
+        e o sorriso mais fácil.<br><br>
+
+        Descobrimos que estar juntos era leve,
+        que o silêncio não incomodava
+        e que dividir a vida fazia tudo parecer mais simples.
+      </p>
+    </div>
+
+    <div class="momento">
+      <img src="timeline3.jpg">
+      <p>
+        <strong>💫 A certeza</strong><br><br>
+        Houve um momento em que deixou de ser dúvida.<br>
+        O coração entendeu antes da razão.<br><br>
+
+        Não era só carinho,
+        não era só costume,
+        era escolha.<br><br>
+
+        Escolher você,
+        todos os dias,
+        mesmo quando o mundo não colabora.
+      </p>
+    </div>
+
+    <div class="momento">
+  <img src="timeline4.gif">
+      <p>
+        <strong>🛡️ O apoio</strong><br><br>
+        Nem tudo foram dias leves,
+        mas até nos momentos difíceis
+        você foi abrigo.<br><br>
+
+        Foi ombro,
+        foi cuidado,
+        foi presença.<br><br>
+
+        E ali eu entendi:
+        amor de verdade não é só felicidade,
+        é permanência.
+      </p>
+    </div>
+
+    <div class="momento">
+      <img src="timeline5.jpg">
+      <p>
+        <strong>🌌 O futuro</strong><br><br>
+        Essa linha do tempo não termina aqui.<br>
+        Ainda existem capítulos não escritos,
+        sonhos guardados,
+        planos esperando o momento certo.<br><br>
+
+        Mas uma coisa eu sei:<br>
+        não importa o que venha,
+        eu quero viver tudo ao seu lado. 💜
+      </p>
+    </div>
+
+  </div>
+</section>
+<section id="loki">
+  <div class="card destaque">
+    <img src="loki.jpg">
+    <p>
+  Algumas histórias não seguem uma linha reta.<br>
+  Elas se dobram, se quebram, recomeçam.<br>
+  Como o tempo. Como o destino. Como nós.<br><br>
+
+  No meio de tantas linhas do tempo, variações e possibilidades infinitas,
+  o universo ainda assim encontrou um jeito de nos colocar na mesma história.<br>
+  E mesmo quando tudo parecia caótico,
+  você foi a constante que manteve meu coração no lugar.<br><br>
+
+  Você me ensinou que nem toda magia precisa ser ordem.<br>
+  Às vezes ela nasce do caos, da imperfeição,
+  dos caminhos tortos que levam exatamente para onde deveríamos estar.<br>
+  Com você, aprendi que não é preciso ser perfeito para ser verdadeiro.<br><br>
+
+  Mesmo em meio ao colapso do tempo,
+  às dúvidas e às versões de mim que poderiam existir,
+  é em você que encontro estabilidade.<br>
+  Você é o ponto fixo quando tudo ao redor parece desmoronar.<br><br>
+
+  Assim como Loki, aprendi que identidade não é algo pronto, é algo que se constrói.<br>
+  E ao seu lado, eu me torno uma versão melhor de mim mesmo,
+  não porque preciso mudar quem sou,
+  mas porque me sinto livre para ser.<br><br>
+
+  Se o tempo se partir em mil caminhos outra vez,<br>
+  se o destino tentar nos separar,<br>
+  eu atravessaria cada linha do tempo,
+  cada realidade e cada final possível,
+  só para te encontrar de novo.<br><br>
+
+  Porque no fim de tudo, além dos tronos, dos deuses e do caos <br>
+  o que realmente importa é onde o coração escolhe ficar.<br><br>
+
+  E o meu sempre escolhe você. 💚⏳✨
+</p>
+
+  </div>
+</section>
+
+<section id="hp">
+  <div class="card destaque">
+    <img src="harry.jpg">
+    <p>
+  No mundo de Harry Potter, aprendemos que o amor é a forma mais antiga e poderosa de magia.<br><br>
+
+  Não aquela ensinada em livros, mas a que protege, aquece e permanece mesmo quando tudo parece escuro.<br><br>
+
+  Com você, aprendi que não é preciso uma varinha para fazer magia acontecer.
+  Seu olhar acalma como um feitiço bem lançado, sua presença protege como um escudo invisível,
+  e seu amor é a força que me mantém de pé quando o mundo tenta me derrubar.<br><br>
+
+  <strong>Você é minha magia favorita, meu Patrono, meu lar seguro.</strong><br><br>
+
+  É em você que encontro luz quando tudo parece sombrio,
+  coragem quando o medo tenta se aproximar
+  e paz quando o caos insiste em ficar.<br><br>
+
+  Se existisse um Mapa do Maroto do meu coração,
+  ele sempre mostraria seus passos perto dos meus.
+  E se eu tivesse que escolher uma casa,
+  escolheria aquela onde você estivesse — porque o verdadeiro lar nunca foi um lugar,
+  sempre foi alguém.<br><br>
+
+  E se algum dia a escuridão tentar se aproximar,
+  eu não preciso conjurar nada.<br>
+  Basta lembrar de você. 💜✨
+</p>
+
+  </div>
+</section>
+
+<section id="carta">
+  <div class="card">
+    <p>
+      Feliz aniversário, minha pequena.<br><br>
+      Em qualquer universo, em qualquer linha do tempo,<br>
+      eu escolheria você de novo.<br><br>
+Esse presente não cabe em uma caixa.
+Ele não tem laço, não tem papel colorido e não pode ser segurado com as mãos.
+Ele vive aqui, em cada memória que construímos, em cada riso bobo, em cada silêncio confortável, em cada sentimento que cresce e se fortalece a cada dia ao seu lado.
+
+<br><br>
+
+Meu bem, desde que você chegou, meu mundo mudou de forma.
+As cores ficaram mais vivas, os dias ganharam mais sentido e até os momentos simples passaram a ser especiais. Você tem esse dom raro de transformar o comum em extraordinário, de fazer qualquer lugar parecer casa, de fazer qualquer instante valer a pena.
+
+<br><br>
+
+Algumas histórias não começam por acaso.
+Elas acontecem porque precisavam acontecer.
+Porque o universo, em algum momento, decidiu alinhar estrelas, cruzar caminhos e sussurrar: “é agora”. E quando nossos caminhos se encontraram, tudo fez sentido. Como se o mundo inteiro tivesse conspirado para que eu encontrasse você.
+
+<br><br>
+
+Você é como uma missão da Patrulha Canina:
+quando algo parece difícil, quando o dia pesa ou quando o coração fica cansado, você aparece com coragem, carinho e aquele sorriso que resolve tudo. Com você, aprendi que “nenhum problema é grande demais” quando existe amor, parceria e cumplicidade.
+
+<br><br>
+
+Você também tem um pouco de Minion no jeito de amar.
+Esse amor leve, divertido, espontâneo, que faz rir sem motivo, que transforma qualquer dia ruim em algo mais fácil de suportar. Seu jeito doce, às vezes atrapalhado, às vezes completamente encantador, é capaz de iluminar até os momentos mais cinzas do meu dia.
+
+<br><br>
+
+E se o amor fosse como em Avatar,
+você seria o meu equilíbrio.
+Como os quatro elementos em harmonia, você me ensinou que amar é aprender, crescer e cuidar. Às vezes ser ar, trazendo leveza. Às vezes ser água, acalmando. Às vezes ser terra, dando segurança. E às vezes ser fogo, trazendo paixão e força. Com você, eu encontrei equilíbrio.
+
+<br><br>
+
+Nosso amor não é pequeno.
+Ele é do tamanho do universo.
+É feito de estrelas, de sonhos, de planos, de promessas silenciosas e de desejos que ainda vamos realizar. É um amor que atravessa galáxias, que resiste ao tempo e que cresce a cada batida do meu coração.
+
+<br><br>
+
+Você transformou meu mundo em lar.
+Não um lar feito de paredes, mas de sentimentos. Um lugar onde posso ser eu mesmo, onde sou aceito, amado e cuidado. Um lugar onde o amor não pesa, não machuca, não exige, apenas existe, verdadeiro e forte.
+
+<br><br>
+
+Esse texto é só uma tentativa de colocar em palavras tudo aquilo que sinto por você.
+Mas a verdade é que o que eu sinto não cabe em frases, não cabe em páginas e muito menos em um site. Ele vive em mim, por você, para você.
+
+<br><br>
+
+E enquanto houver estrelas no céu, universos a serem explorados, risadas bobas para dividir e sonhos para construir, eu escolho você. Sempre. 💫❤️
+
+<br><br>
+
+Com amor,
+Kauan 💜 seu Júpiter
+  </div>
+
+</section>
+
+<div id="surpresa">
+  <h2>✨ Ainda não acabou…</h2>
+  <p>Esse amor é só o começo da nossa história.</p>
+</div>
+
+<footer>
+  Desenvolvido com amor por<br>
+  <strong>Kauan Gallardo Torquato de Sousa</strong>
+</footer>
+
+<script>
+function iniciar(){
+  const intro = document.getElementById("intro");
+  const musica = document.getElementById("musica");
+
+  // Começa a transição de saída
+  intro.style.transition = "opacity 1.2s ease";
+  intro.style.opacity = 0;
+
+  // Após a transição, esconde completamente
+  setTimeout(()=>{
+    intro.style.display = "none";
+    // Garante que a primeira aba fique visível
+    document.querySelector("section.active").style.opacity = 1;
+  }, 1200);
+
+  // Toca a música
+  musica.play();
+}
+
+function abrir(id, btn){
+  const sec = document.getElementById(id);
+  document.querySelectorAll("section").forEach(s => {
+    if(s === sec){
+      s.classList.add("active");
+      s.style.opacity = 0; // inicia transparente
+      setTimeout(() => { s.style.opacity = 1; }, 10); // anima para visível
+    } else {
+      s.classList.remove("active");
+      s.style.opacity = 0; // garante que suma
+    }
+  });
+
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+function verificarSenha(input){
+  const v=input.value.toLowerCase();
+  const box=document.getElementById("resultado");
+  const img=document.getElementById("imgSegredo");
+  const txt=document.getElementById("textoSegredo");
+
+  img.src="";
+  txt.textContent="";
+  box.style.display="block";
+  box.style.animation="revelar .6s ease";
+
+  if(v===""){
+    box.style.display="none";
+    return;
+  }
+
+  const mensagens={
+    amor:"Você é meu lar, meu amor e meu para sempre 💜",
+    leleomalvadona:["segredo1.jpg","Já tenho dona"],
+    ulaula:["segredo2.jpg","Alohaaaa"],
+    kaleo:["segredo3.jpg","tô com ciúmes do kaleo"],
+    xequemate:`Galáxias atravessam seus olhos negros e me pergunto se este segundo pode durar um século. Se o universo poderia ser apenas nós dois, entendendo um ao outro em um loop infinito
+
+Xeque mate - Ali Hazelwood`,
+
+    teoricamente:`Não existe nenhum universo onde eu desista de você
+
+Amor, teoricamente - Ali Hazelwood`,
+
+    sirius:`Todos nós temos luz e trevas dentro de nós. O que importa é o lado no qual decidimos agir.
+Aqueles que nos amam nunca nos deixam de verdade.
+
+Sirius black`,
+
+    mundo:`-Me promete?
+- O tempo e a distância não tem poder sobre nós e nós vamos estar juntos enquanto a gente viver.
+-Trovão
+-Raio
+
+Garota conhece o mundo`,
+
+    faixapreta:`Dessa vez não haverá citações de outras pessoas, porque sou eu quem vai escrever. Você não imagina o quanto me ajudou durante todo esse tempo, o quanto me fez bem e continua fazendo. Às vezes me pergunto se este texto é suficiente para expressar tudo o que sinto, e sei que não é.
+Você é o meu buraco negro, mas não no sentido ruim. É porque, assim como após atravessar o horizonte de eventos, não há mais volta. Quem entra em um buraco negro vê tudo desacelerar, mas também tem uma visão extraordinária. E eu sinto que já passei desse horizonte com você, e não quero voltar. Quero te admirar pelo resto da minha vida. É você quem eu quero ver no fim.
+Se for preciso ficar 15 minutos na posição do cavalo do kung fu, eu enfrento com prazer.
+EU TE AMO!
+Obrigado por tudo.
+
+Kauan Gallardo`
+
+  };
+
+  if(mensagens[v]){
+    if(Array.isArray(mensagens[v])){
+      img.src=mensagens[v][0];
+      txt.textContent=mensagens[v][1];
+    }else{
+      txt.textContent=mensagens[v];
+    }
+  }else{
+    txt.textContent="Senha incorreta 💔";
+  }
+}
+
+const obs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.classList.add("visible")});
+});
+document.querySelectorAll(".momento").forEach(m=>obs.observe(m));
+
+window.addEventListener("scroll",()=>{
+  const fim = window.innerHeight + window.scrollY >= document.body.offsetHeight - 10;
+  document.getElementById("surpresa").classList.toggle("visible", fim);
+});
+
+function reiniciarCiclo(){
+
+  const overlay = document.getElementById('overlayCiclo');
+  const texto = document.getElementById('overlayTexto');
+
+  overlay.style.display = 'flex';
+  texto.style.opacity = 0;
+  overlay.querySelectorAll('img').forEach(img => img.remove());
+
+  /* TROCA DE ÁUDIO */
+  const musica = document.getElementById('musica');
+  const tempo  = document.getElementById('tempo');
+
+  if(musica){
+    let v = musica.volume || 1;
+    const fadeOut = setInterval(()=>{
+      v -= 0.05;
+      musica.volume = Math.max(v,0);
+      if(v <= 0){
+        clearInterval(fadeOut);
+        musica.pause();
+        tempo.play();
+      }
+    },100);
+  }
+
+  /* IMAGENS DO CICLO (SEM LOKI / SEM HP) */
+  const imagens = [
+    'foto1.jpg','foto2.jpg','foto3.jpg',
+    'timeline1.jpg','timeline2.jpg','timeline3.jpg','timeline4.gif','timeline5.jpg',
+    'ciclo1.jpg','ciclo2.jpg','ciclo3.jpg','ciclo4.jpg','ciclo5.jpg'
+  ];
+
+  let i = 0;
+
+  const flash = setInterval(()=>{
+    if(i >= imagens.length){
+      clearInterval(flash);
+
+      texto.innerText = 'Mesmo sabendo o final...\nEu escolheria tudo de novo.';
+      texto.style.opacity = 1;
+
+      setTimeout(()=>{
+        overlay.style.display = 'none';
+        texto.style.opacity = 0;
+        tempo.pause();
+        if(musica){
+          musica.volume = 1;
+          musica.play();
+        }
+
+        /* VOLTA PARA INÍCIO */
+        if(typeof abrir === 'function'){
+          abrir('inicio', document.querySelector('nav button'));
+        }
+        window.scrollTo(0,0);
+
+      },6000);
+
+      return;
+    }
+
+    const img = document.createElement('img');
+    img.src = imagens[i++];
+    img.className = 'flash';
+    overlay.appendChild(img);
+
+    setTimeout(()=>img.style.opacity=1,30);
+    setTimeout(()=>img.remove(),400);
+
+  },500);
+}
+
+function reiniciarCiclo(){
+  const overlay = document.getElementById("overlayCiclo");
+  const musica = document.getElementById("musica");
+  const ciclo = document.getElementById("audioCiclo");
+
+  musica.pause();
+  musica.currentTime = 0;
+
+  overlay.style.display = "flex";
+  document.body.style.overflow = "hidden";
+
+  ciclo.volume = 0.8;
+  ciclo.play();
+}
+
+function finalizarCiclo(){
+  const overlay = document.getElementById("overlayCiclo");
+
+  overlay.classList.add("sugando");
+
+  setTimeout(()=>{
+    location.reload();
+  },1800);
+}
+</script>
+<div id="overlayCiclo">
+<div class="flashbacks">
+  <img src="foto1.jpg">
+  <img src="foto2.jpg">
+  <img src="foto3.jpg">
+  <img src="timeline1.jpg">
+  <img src="timeline2.jpg">
+
+  <!-- NOVAS IMAGENS (só aqui) -->
+  <img src="ciclo1.jpg">
+  <img src="ciclo2.jpg">
+  <img src="ciclo3.jpg">
+  <img src="ciclo4.jpg">
+  <img src="ciclo5.jpg">
+</div>
+  <div class="fade-final">
+    <p class="frase-final">
+  Meu bem,<br><br>
+
+  algumas histórias não terminam.<br>
+  elas apenas aprendem a recomeçar.<br><br>
+
+  em qualquer universo,<br>
+  eu sempre voltaria para você.
+</p>
+
+    <button onclick="finalizarCiclo()">Voltar ao início</button>
+  </div>
+</div>
+</body>
+</html>
